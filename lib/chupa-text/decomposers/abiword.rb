@@ -72,6 +72,7 @@ module ChupaText
                                    data.path.to_s,
                                    {
                                      data: data,
+                                     env: build_env,
                                      spawn_options: {
                                        out: stdout.path,
                                        err: stderr.path,
@@ -95,6 +96,18 @@ module ChupaText
       end
 
       private
+      def build_env
+        env = {}
+        gdk_backend = @options[:gdk_backend] || ENV["CHUPA_TEXT_ABIWORD_GDK_BACKEND"]
+        env["GDK_BACKEND"] = gdk_backend.to_s if gdk_backend
+        if @options[:env].is_a?(Hash)
+          @options[:env].each do |key, value|
+            env[key.to_s] = value.nil? ? nil : value.to_s
+          end
+        end
+        env
+      end
+
       def find_command
         candidates = [
           @options[:abiword],

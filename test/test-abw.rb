@@ -25,6 +25,20 @@ class TestAbw < Test::Unit::TestCase
     super("abw", *components)
   end
 
+  sub_test_case("build_env") do
+    def test_gdk_backend_and_env_options
+      decomposer = ChupaText::Decomposers::AbiWord.new(
+        gdk_backend: "broadway",
+        env: {"XDG_CACHE_HOME" => "/tmp/xdg-cache"}
+      )
+      assert_equal({
+                     "GDK_BACKEND" => "broadway",
+                     "XDG_CACHE_HOME" => "/tmp/xdg-cache",
+                   },
+                   decomposer.send(:build_env))
+    end
+  end
+
   sub_test_case("target?") do
     sub_test_case("extension") do
       def create_data(uri)
