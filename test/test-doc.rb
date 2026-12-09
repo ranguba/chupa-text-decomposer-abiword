@@ -81,5 +81,25 @@ Page2
         super(fixture_path("multi-pages.doc"))
       end
     end
+
+    sub_test_case("abnormal exit") do
+      def setup
+        # Use a different command to fail.
+        # `ls` fails with AbiWord's options.
+        @decomposer = ChupaText::Decomposers::AbiWord.new(abiword: "ls")
+      end
+
+      def test_error
+        assert_raise_with_message(ChupaText::ExternalCommandError,
+                                  /<ls>: <output: <>\nerror: <.+>>/m) do
+          decompose
+        end
+      end
+
+      private
+      def decompose
+        super(fixture_path("one-page.doc"))
+      end
+    end
   end
 end
