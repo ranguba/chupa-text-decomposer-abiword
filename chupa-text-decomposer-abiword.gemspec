@@ -39,7 +39,7 @@ Gem::Specification.new do |spec|
   spec.files += Dir.glob("doc/text/*")
   spec.files += Dir.glob("test/**/*")
 
-  spec.add_runtime_dependency("chupa-text")
+  spec.add_runtime_dependency("chupa-text", ">= 1.3.7")
 
   spec.add_development_dependency("bundler")
   spec.add_development_dependency("rake")

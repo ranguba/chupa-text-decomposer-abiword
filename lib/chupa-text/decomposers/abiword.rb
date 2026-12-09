@@ -78,15 +78,14 @@ module ChupaText
                                      },
                                    })
           unless succeeded
+            detail = [
+              "output: <#{stdout.read}>",
+              "error: <#{stderr.read}>",
+            ].join("\n")
             error do
-              tag = "#{log_tag}[convert][exited][abnormally]"
-              [
-                tag,
-                "output: <#{stdout.read}>",
-                "error: <#{stderr.read}>",
-              ].join("\n")
+              "#{log_tag}[convert][exited][abnormally]\n#{detail}"
             end
-            return
+            raise ExternalCommandError.new(data, detail, @command.path)
           end
           File.open(text.path) do |text_input|
             yield(TextData.new(text_input.read, source_data: data))
