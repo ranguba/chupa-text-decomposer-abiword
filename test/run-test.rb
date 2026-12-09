@@ -28,4 +28,4 @@ ChupaText::Decomposers.load
 
 require_relative "helper"
 
-exit(Test::Unit::AutoRunner.run(true))
+exit(Test::Unit::AutoRunner.run(true, __dir__))
